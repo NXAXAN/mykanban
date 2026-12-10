@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personal Social Media Manager</title>
+<style>
+:root{--bg:#f3f4f6;--panel:#fff;--ink:#20242b;--muted:#747d8b;--line:#e5e7eb;--nav:#20252e;--accent:#5d67d9;--accent2:#27815f;--soft:#eef0ff;--shadow:0 8px 28px #202b4010}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:var(--nav);color:#eef0f4;padding:22px 15px;display:flex;flex-direction:column;gap:23px}.logo{display:flex;gap:10px;align-items:center;padding:0 7px}.mark{width:34px;height:34px;background:#737cf0;border-radius:10px;display:grid;place-items:center;font-weight:800}.logo small{display:block;color:#9ba3b1;font-size:10px}.navlabel{font-size:10px;color:#8e97a5;letter-spacing:1.3px;padding:0 10px;margin-bottom:6px}.nav{display:grid;gap:3px}.nav button{border:0;background:none;color:#bfc5ce;text-align:left;padding:10px 11px;border-radius:8px;display:flex;gap:11px;align-items:center}.nav button.active,.nav button:hover{background:#363d4a;color:#fff}.nav .ic{width:18px;text-align:center}.brandlist{display:grid;gap:7px}.brand{border:1px solid #424a58;background:#2a303a;color:#dce0e7;border-radius:9px;padding:10px;text-align:left;display:flex;align-items:center;gap:9px}.brand.active{border-color:#9298ff;background:#383e55}.dot{width:9px;height:9px;border-radius:50%;background:#a5aaff}.brand:nth-child(3) .dot{background:#6bc49a}.brand small{display:block;color:#9da5b2;font-size:10px}.sidefoot{margin-top:auto;color:#88919e;font-size:10px;padding:0 8px}
+main{min-width:0}.top{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px;position:sticky;top:0;z-index:4}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.topright{display:flex;align-items:center;gap:12px}.localpill{font-size:11px;color:#287454;background:#e9f6ef;padding:6px 9px;border-radius:20px}.avatar{width:30px;height:30px;border-radius:50%;background:#eceeff;color:#5964d5;display:grid;place-items:center;font-weight:700}
+.wrap{max-width:1420px;margin:auto;padding:28px 30px 50px}.page{display:none}.page.active{display:block}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:1.1px;text-transform:uppercase}.head h1{font-size:26px;letter-spacing:-.7px;margin:3px 0}.sub{color:var(--muted);margin:0;font-size:13px}.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;font-weight:600;color:var(--ink)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.dark{background:#272d37;border-color:#272d37;color:white}.btn.danger{color:#b34b4b}.btn.sm{font-size:11px;padding:6px 9px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:var(--shadow)}.statlabel{color:var(--muted);font-size:11px}.statnum{font-size:27px;font-weight:750;letter-spacing:-1px;margin:5px 0}.statnote{font-size:10px;color:var(--muted)}.cols{grid-template-columns:1.4fr .9fr}.sect{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sect h2{font-size:14px;margin:0}.sect span{font-size:10px;color:var(--muted)}.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.mini{width:38px;height:38px;border-radius:9px;background:#eff0ff;color:#5964d5;display:grid;place-items:center;flex:none}.itembody{min-width:0;flex:1}.itembody b{display:block;font-size:12px}.itembody small{display:block;color:var(--muted);font-size:10px}.pill{font-size:10px;padding:4px 7px;border-radius:20px;background:#f0f1f4;color:#657080;white-space:nowrap}.pill.Published,.pill.Approved{background:#e8f5ee;color:#237552}.pill.Scheduled{background:#eef0ff;color:#5862ce}.pill.Review{background:#fff3e2;color:#9b681d}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.field,select,textarea{border:1px solid var(--line);border-radius:8px;background:white;padding:9px 10px;color:var(--ink);outline:none}.field:focus,select:focus,textarea:focus{border-color:#969dff}.toolbar .field{min-width:210px}.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:11px}.tbl{border-collapse:collapse;width:100%;min-width:690px}.tbl th,.tbl td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);font-size:11px}.tbl th{background:#fafbfc;color:var(--muted);font-weight:650}.tbl tr:last-child td{border:0}.board{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:10px;overflow:auto}.lane{background:#e9ebef;border-radius:10px;padding:10px;min-height:230px}.lanehead{font-size:11px;font-weight:700;margin:2px 2px 9px;display:flex;justify-content:space-between}.lanehead span{color:var(--muted);font-weight:500}.task{background:white;border:1px solid #e2e5ea;border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer}.task b{font-size:11px;display:block}.task small{font-size:10px;color:var(--muted)}.calendar{display:grid;grid-template-columns:repeat(7,minmax(75px,1fr));background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:630px}.calname{background:#fafbfc;padding:9px;text-align:center;color:var(--muted);font-size:10px}.day{min-height:100px;padding:7px;border-top:1px solid var(--line);border-right:1px solid var(--line);font-size:10px}.event{padding:4px 5px;margin-top:5px;border-radius:4px;background:#eef0ff;color:#535fc1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.event.kk{background:#e7f5ed;color:#267552}.empty{text-align:center;padding:25px;color:var(--muted);font-size:12px}.notice{padding:11px 13px;background:#f1f3ff;border:1px solid #e2e5ff;border-radius:9px;color:#555fae;font-size:11px;margin-bottom:14px}.brandgrid{grid-template-columns:1fr 1fr}.brandhero{display:flex;align-items:center;gap:12px}.brandlogo{width:48px;height:48px;border-radius:12px;background:#292e39;color:white;display:grid;place-items:center;font-weight:800}.brandhero h3{margin:0;font-size:15px}.brandhero p{margin:2px 0 0;color:var(--muted);font-size:11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg{display:grid;gap:5px}.fg.full{grid-column:1/-1}.fg label{font-size:11px;font-weight:650;color:#687180}.fg input,.fg select,.fg textarea{width:100%}.fg textarea{min-height:85px;resize:vertical}.modalbg{display:none;position:fixed;inset:0;background:#171b25a8;z-index:20;align-items:center;justify-content:center;padding:15px}.modalbg.open{display:flex}.modal{width:min(620px,100%);max-height:92vh;overflow:auto;background:white;border-radius:13px;padding:21px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h2{font-size:17px;margin:0}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.toast{position:fixed;bottom:20px;right:20px;background:#252a34;color:white;padding:10px 14px;border-radius:8px;font-size:12px;opacity:0;transition:.2s;z-index:40}.toast.show{opacity:1}.muted{color:var(--muted)}.filelist{display:grid;gap:8px}.fileline{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;justify-content:space-between;gap:8px;font-size:11px}
+@media(max-width:900px){.shell{grid-template-columns:68px 1fr}.side{padding:18px 8px}.logo{justify-content:center}.logo>div:last-child,.navlabel,.nav button span:last-child,.brand span:last-child,.sidefoot{display:none}.nav button{justify-content:center;padding:11px}.brand{justify-content:center;padding:11px}.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.wrap{padding:22px 18px}.top{padding:0 18px}}
+@media(max-width:580px){.shell{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:5;flex-direction:row;align-items:center;padding:7px;overflow:auto}.logo,.side>div:first-of-type{display:none}.nav{display:flex}.nav button{padding:9px}.brandlist{display:flex;margin-left:auto}.brand{padding:9px}.top{height:52px}.wrap{padding:17px 12px}.head h1{font-size:22px}.formgrid,.brandgrid{grid-template-columns:1fr}.fg.full{grid-column:auto}}
+
+/* DARK MODE OVERRIDES */
+:root{color-scheme:dark;--bg:#101216;--panel:#191d24;--ink:#e7eaf0;--muted:#929baa;--line:#2c323d;--nav:#151920;--accent:#858cff;--accent2:#55b88a;--soft:#292d43;--shadow:0 8px 28px #0005}
+body{background:var(--bg);color:var(--ink)}
+.side{background:#151920;color:#e7eaf0;border-right:1px solid #282e38}
+.nav button{color:#aeb6c3}.nav button.active,.nav button:hover{background:#2a303b;color:#fff}
+.brand{border-color:#343c49;background:#202630;color:#e2e7ef}.brand.active{border-color:#858cff;background:#2b3046}
+main,.wrap{background:var(--bg)}
+.top{background:#191d24;border-color:var(--line)}
+.crumb b{color:var(--ink)}
+.localpill{color:#8bd4ad;background:#20372e}
+.avatar{background:#30334e;color:#aeb3ff}
+.card,.tablewrap,.calendar,.modal{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow)}
+.btn{background:#222832;border-color:#3a424f;color:var(--ink)}
+.btn:hover{background:#2b323e}.btn.primary{background:#656fe0;border-color:#656fe0;color:#fff}.btn.dark{background:#303744;border-color:#303744;color:#fff}.btn.danger{color:#ff8989}
+.field,select,textarea,.fg input,.fg select,.fg textarea{background:#202630;border-color:#39414e;color:#e7eaf0;color-scheme:dark}
+.field:focus,select:focus,textarea:focus{border-color:#858cff;box-shadow:0 0 0 2px #858cff22}
+.fg label{color:#aeb6c3}
+.statlabel,.statnote,.sub,.eyebrow,.sect span,.itembody small,.task small,.muted{color:var(--muted)}
+.mini{background:#2b3048;color:#aeb3ff}
+.pill{background:#2b3039;color:#b5bdca}
+.pill.Published,.pill.Approved{background:#203b30;color:#83d2a8}
+.pill.Scheduled{background:#292e49;color:#aab0ff}
+.pill.Review{background:#413522;color:#edc17c}
+.tbl th{background:#202630;color:#aab2bf}.tbl th,.tbl td{border-color:var(--line)}
+.lane{background:#1b2028;border:1px solid #2b323d}.task{background:#252b35;border-color:#39414e;color:var(--ink)}
+.calname{background:#202630;color:#aab2bf}.day{border-color:var(--line)}
+.event{background:#303653;color:#c0c5ff}.event.kk{background:#203b30;color:#91d7b0}
+.notice{background:#252a40;border-color:#3b4268;color:#c0c5ff}
+.brandlogo{background:#343b49;color:#fff}.brandhero p{color:var(--muted)}
+.fileline{background:#202630;border-color:#39414e}
+.modalbg{background:#05070bbd}.modal{color:var(--ink)}
+.empty{color:#8993a2}
+
+
+/* Readability refinements */
+:root{--field-bg:#252c37;--field-text:#f3f5f9;--field-placeholder:#9aa5b5}
+input,select,textarea{font-size:14px!important;line-height:1.55!important;color:var(--field-text)!important;background:var(--field-bg)!important;border:1px solid #465163!important;caret-color:#aab0ff}
+input::placeholder,textarea::placeholder{color:var(--field-placeholder)!important;opacity:1}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#929aff!important;box-shadow:0 0 0 3px #929aff30!important;background:#2b3442!important}
+input:disabled,select:disabled,textarea:disabled{opacity:.65}
+.fg label{font-size:12px!important;color:#d0d6e0!important;letter-spacing:.1px}
+.fg textarea{min-height:110px;padding:12px 13px!important;line-height:1.65!important}
+.fg input,.fg select{min-height:42px;padding:10px 12px!important}
+.field{min-height:40px;padding:9px 12px!important}
+.tbl td{color:#d9dee7}.tbl td .muted{color:#aab4c3!important;line-height:1.5}
+.itembody small,.task small,.sub,.statnote{color:#aab4c3!important}
+.row-actions{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.btn.danger{background:#38252b!important;border-color:#69404a!important;color:#ffadb6!important}
+.btn.danger:hover{background:#4a2c34!important}
+/* Compact delete icon: intentionally smaller than the Edit action */
+.btn.icon-delete{width:28px;height:28px;min-width:28px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;opacity:.88}
+.btn.icon-delete svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.icon-delete:hover{opacity:1;transform:translateY(-1px)}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="logo"><div class="mark">P</div><div><b>Personal SMM</b><small>Manual workspace</small></div></div>
+ <div><div class="navlabel">WORKSPACE</div><nav class="nav" id="nav">
+  <button class="active" data-page="dashboard"><span class="ic">▦</span><span>Dashboard</span></button>
+  <button data-page="ideas"><span class="ic">✧</span><span>Idea Bank</span></button>
+  <button data-page="planner"><span class="ic">▤</span><span>Content Planner</span></button>
+  <button data-page="board"><span class="ic">▥</span><span>Production Board</span></button>
+  <button data-page="calendar"><span class="ic">▦</span><span>Calendar</span></button>
+  <button data-page="library"><span class="ic">▧</span><span>Media Library</span></button>
+  <button data-page="publishing"><span class="ic">↗</span><span>Publishing Tracker</span></button>
+  <button data-page="analytics"><span class="ic">⌁</span><span>Analytics</span></button>
+  <button data-page="settings"><span class="ic">⚙</span><span>Settings</span></button>
+ </nav></div>
+ <div><div class="navlabel">BRAND WORKSPACE</div><div class="brandlist">
+  <button class="brand active" data-brand="all"><i class="dot"></i><span>All brands<small>Combined view</small></span></button>
+  <button class="brand" data-brand="sleeper"><i class="dot"></i><span>Sleeper Manz<small>Creative & IP</small></span></button>
+  <button class="brand" data-brand="korah"><i class="dot"></i><span>Korah-Korah<small>Game development</small></span></button>
+ </div></div>
+ <div class="sidefoot">LOCAL-FIRST · NO AI · NO API</div>
+</aside>
+<main>
+<header class="top"><div class="crumb">Workspace / <b id="crumb">Dashboard</b></div><div class="topright"><span class="localpill">● Local workspace</span><span class="avatar">U</span></div></header>
+<div class="wrap">
+<section class="page active" id="page-dashboard">
+ <div class="head"><div><div class="eyebrow">Personal workspace</div><h1>Dashboard</h1><p class="sub">Kelola aktivitas konten Sleeper Manz dan Korah-Korah.</p></div><button class="btn primary" onclick="openContent()">＋ New content</button></div>
+ <div class="grid stats">
+  <div class="card"><div class="statlabel">Total content</div><div class="statnum" id="s-total">0</div><div class="statnote">All records</div></div>
+  <div class="card"><div class="statlabel">In production</div><div class="statnum" id="s-production">0</div><div class="statnote">Ideas to review</div></div>
+  <div class="card"><div class="statlabel">Scheduled</div><div class="statnum" id="s-scheduled">0</div><div class="statnote">Planned publications</div></div>
+  <div class="card"><div class="statlabel">Published</div><div class="statnum" id="s-published">0</div><div class="statnote">Manually confirmed</div></div>
+ </div>
+ <div class="grid cols">
+  <div class="card"><div class="sect"><h2>Next publications</h2><button class="btn sm" onclick="page('calendar')">Calendar →</button></div><div id="upcoming"></div></div>
+  <div class="card"><div class="sect"><h2>Workspace status</h2><span>Local only</span></div><div class="item"><div class="mini">SM</div><div class="itembody"><b>Sleeper Manz</b><small>Character, illustration, visual development, IP</small></div></div><div class="item"><div class="mini" style="background:#e8f5ee;color:#27815f">KK</div><div class="itembody"><b>Korah-Korah</b><small>Game development, prototypes, experiments</small></div></div><div style="margin-top:13px"><div class="statlabel">Workspace folder</div><div id="folder-state" style="font-size:11px;margin:5px 0 9px">Not selected</div><button class="btn sm" onclick="chooseFolder()">Choose local folder</button></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="sect"><h2>Manual workflow</h2><span>No social API connection</span></div><div class="grid" style="grid-template-columns:repeat(4,1fr)"><div><b>01 · Plan</b><div class="statnote">Ideas and briefs</div></div><div><b>02 · Produce</b><div class="statnote">Create media files</div></div><div><b>03 · Prepare</b><div class="statnote">Caption and schedule</div></div><div><b>04 · Publish</b><div class="statnote">Upload manually</div></div></div></div>
+</section>
+<section class="page" id="page-ideas">
+ <div class="head"><div><div class="eyebrow">Capture</div><h1>Idea Bank</h1><p class="sub">Simpan ide mentah tanpa harus langsung masuk produksi.</p></div><button class="btn primary" onclick="openContent('Idea')">＋ Add idea</button></div>
+ <div class="toolbar"><input class="field" id="idea-q" placeholder="Search ideas..." oninput="renderIdeas()"><select id="idea-brand" onchange="renderIdeas()"><option value="">All brands</option><option value="sleeper">Sleeper Manz</option><option value="korah">Korah-Korah</option></select></div>
+ <div class="tablewrap"><table class="tbl"><thead><tr><th>IDEA</th><th>BRAND</th><th>CONTENT PILLAR</th><th>PLATFORM</th><th>STATUS</th><th></th></tr></thead><tbody id="ideas-table"></tbody></table></div>
+</section>
+<section class="page" id="page-planner">
+ <div class="head"><div><div class="eyebrow">Strategy</div><h1>Content Planner</h1><p class="sub">Atur tujuan, audiens, format, pesan, dan variasi konten.</p></div><button class="btn primary" onclick="openContent()">＋ Plan content</button></div>
+ <div class="toolbar"><input class="field" id="plan-q" placeholder="Search content..." oninput="renderPlanner()"><select id="plan-status" onchange="renderPlanner()"><option value="">All status</option><option>Idea</option><option>Planned</option><option>In Production</option><option>Review</option><option>Ready</option><option>Scheduled</option><option>Published</option></select></div>
+ <div class="tablewrap"><table class="tbl"><thead><tr><th>TITLE / BRIEF</th><th>BRAND</th><th>OBJECTIVE</th><th>FORMAT</th><th>PLATFORM</th><th>STATUS</th><th></th></tr></thead><tbody id="planner-table"></tbody></table></div>
+</section>
+<section class="page" id="page-board">
+ <div class="head"><div><div class="eyebrow">Production workflow</div><h1>Production Board</h1><p class="sub">Klik kartu untuk mengedit status dan detail produksi.</p></div><button class="btn primary" onclick="openContent()">＋ New task</button></div>
+ <div class="board" id="board"></div>
+</section>
+<section class="page" id="page-calendar">
+ <div class="head"><div><div class="eyebrow">Scheduling</div><h1>Content Calendar</h1><p class="sub">Kalender perencanaan dan publikasi manual.</p></div><button class="btn primary" onclick="openContent()">＋ Add content</button></div>
+ <div class="toolbar"><button class="btn" onclick="moveMonth(-1)">←</button><b id="month"></b><button class="btn" onclick="moveMonth(1)">→</button><select id="cal-platform" onchange="renderCalendar()"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>X</option><option>YouTube</option></select></div>
+ <div style="overflow:auto"><div class="calendar" id="calendar"></div></div>
+</section>
+<section class="page" id="page-library">
+ <div class="head"><div><div class="eyebrow">File management</div><h1>Media Library</h1><p class="sub">Referensikan file lokal dan salin aset ke folder brand.</p></div><button class="btn primary" onclick="addMedia()">＋ Add media</button></div>
+ <div class="notice">Pilih folder workspace terlebih dahulu. Browser Chromium akan meminta izin folder. File yang ditambahkan akan disalin ke subfolder brand. Jika browser tidak mendukung File System Access API, gunakan pemilihan file dan simpan referensinya secara lokal.</div>
+ <div class="card"><div class="sect"><h2>Workspace folder</h2><button class="btn sm" onclick="chooseFolder()">Choose / change folder</button></div><div id="folder-detail" class="muted" style="font-size:12px">No folder selected</div></div>
+ <div class="card" style="margin-top:14px"><div class="sect"><h2>Media records</h2><span id="media-count">0 files</span></div><div id="media-list" class="filelist"><div class="empty">Belum ada file.</div></div></div>
+</section>
+<section class="page" id="page-publishing">
+ <div class="head"><div><div class="eyebrow">Manual distribution</div><h1>Publishing Tracker</h1><p class="sub">Checklist publikasi dan pencatatan URL posting.</p></div><button class="btn" onclick="exportData()">Export records</button></div>
+ <div class="notice">Tidak ada auto-posting. Setelah mengunggah konten secara manual ke platform, tandai sebagai Published dan masukkan URL posting untuk dokumentasi.</div>
+ <div class="tablewrap"><table class="tbl"><thead><tr><th>CONTENT</th><th>BRAND</th><th>PLATFORM</th><th>DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="pub-table"></tbody></table></div>
+</section>
+<section class="page" id="page-analytics">
+ <div class="head"><div><div class="eyebrow">Manual measurement</div><h1>Analytics</h1><p class="sub">Catat performa secara manual dari insight masing-masing platform.</p></div><button class="btn primary" onclick="openMetric()">＋ Add metrics</button></div>
+ <div class="grid stats"><div class="card"><div class="statlabel">Views</div><div class="statnum" id="a-views">0</div></div><div class="card"><div class="statlabel">Likes</div><div class="statnum" id="a-likes">0</div></div><div class="card"><div class="statlabel">Comments</div><div class="statnum" id="a-comments">0</div></div><div class="card"><div class="statlabel">Shares</div><div class="statnum" id="a-shares">0</div></div></div>
+ <div class="card"><div class="sect"><h2>Performance records</h2><span>Manual entries</span></div><div class="tablewrap" style="border:0"><table class="tbl"><thead><tr><th>CONTENT</th><th>PLATFORM</th><th>DATE</th><th>VIEWS</th><th>LIKES</th><th>COMMENTS</th><th>SHARES</th></tr></thead><tbody id="metrics-table"></tbody></table></div></div>
+</section>
+<section class="page" id="page-settings">
+ <div class="head"><div><div class="eyebrow">Configuration</div><h1>Brand Settings</h1><p class="sub">Identitas dan strategi setiap brand disimpan terpisah.</p></div><button class="btn primary" onclick="saveSettings()">Save settings</button></div>
+ <div class="grid brandgrid">
+  <div class="card"><div class="brandhero"><div class="brandlogo">SM</div><div><h3>Sleeper Manz</h3><p>Creative identity workspace</p></div></div><div class="fg" style="margin-top:15px"><label>Brand description</label><textarea id="sm-desc">Creative studio focused on character design, illustration, visual development, and original IP.</textarea></div><div class="fg" style="margin-top:10px"><label>Target audience</label><input id="sm-audience" value="Gamers, artists, creative clients"></div><div class="fg" style="margin-top:10px"><label>Content pillars</label><textarea id="sm-pillars">Character Showcase, Illustration Process, World & IP Development, Art Direction, Studio Updates</textarea></div><div class="fg" style="margin-top:10px"><label>Tone of voice</label><input id="sm-tone" value="Artistic, expressive, visual-first"></div></div>
+  <div class="card"><div class="brandhero"><div class="brandlogo" style="background:#267b5a">KK</div><div><h3>Korah-Korah</h3><p>Game development workspace</p></div></div><div class="fg" style="margin-top:15px"><label>Brand description</label><textarea id="kk-desc">Experimental game development studio documenting gameplay, prototypes, technical implementation, and production experiments.</textarea></div><div class="fg" style="margin-top:10px"><label>Target audience</label><input id="kk-audience" value="Gamers, game developers, indie community"></div><div class="fg" style="margin-top:10px"><label>Content pillars</label><textarea id="kk-pillars">Gameplay Experiment, Development Log, Technical Breakdown, Game Prototype, Development Challenges</textarea></div><div class="fg" style="margin-top:10px"><label>Tone of voice</label><input id="kk-tone" value="Experimental, informative, direct"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="sect"><h2>Data management</h2><span>Local database prototype</span></div><p class="sub">Export JSON untuk backup metadata konten, brand settings, dan analytics. File media disimpan di workspace folder.</p><div class="toolbar" style="margin-top:12px"><button class="btn" onclick="exportData()">↓ Export JSON backup</button><label class="btn" for="import">↑ Import backup</label><input hidden id="import" type="file" accept=".json" onchange="importData(event)"><button class="btn danger" onclick="resetAll()">Reset all data</button></div></div>
+</section>
+</div></main></div>
+
+<div class="modalbg" id="content-modal"><div class="modal"><div class="modalhead"><h2 id="modal-title">New content</h2><button class="btn sm" onclick="closeModal()">✕</button></div>
+<form id="content-form"><div class="formgrid">
+ <div class="fg full"><label>Content title *</label><input id="f-title" required placeholder="e.g. Character development — Crow"></div>
+ <div class="fg"><label>Brand *</label><select id="f-brand"><option value="sleeper">Sleeper Manz</option><option value="korah">Korah-Korah</option></select></div>
+ <div class="fg"><label>Platform</label><select id="f-platform"><option>Instagram</option><option>TikTok</option><option>X</option><option>YouTube</option></select></div>
+ <div class="fg"><label>Content pillar</label><input id="f-pillar" placeholder="e.g. Development Log"></div>
+ <div class="fg"><label>Format</label><select id="f-format"><option>Image</option><option>Carousel</option><option>Short video</option><option>Long video</option><option>Text post</option><option>Story</option></select></div>
+ <div class="fg"><label>Status</label><select id="f-status"><option>Idea</option><option>Planned</option><option>In Production</option><option>Review</option><option>Ready</option><option>Scheduled</option><option>Published</option></select></div>
+ <div class="fg"><label>Publish date</label><input id="f-date" type="date"></div>
+ <div class="fg"><label>Objective</label><input id="f-objective" placeholder="Awareness, engagement..."></div>
+ <div class="fg"><label>Target audience</label><input id="f-audience" placeholder="Who is this for?"></div>
+ <div class="fg full"><label>Content brief / key message</label><textarea id="f-brief" placeholder="What is the content about?"></textarea></div>
+ <div class="fg full"><label>Caption</label><textarea id="f-caption" placeholder="Write caption and CTA..."></textarea></div>
+ <div class="fg full"><label>Hashtags</label><input id="f-hashtags" placeholder="#gamedev #illustration"></div>
+ <div class="fg full"><label>Asset filename / path</label><input id="f-asset" placeholder="e.g. sleeper-manz/images/crow-final.png"></div>
+ <div class="fg full"><label>Published URL</label><input id="f-url" placeholder="Paste post URL after publishing"></div>
+</div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save content</button></div></form></div></div>
+
+<div class="modalbg" id="metric-modal"><div class="modal"><div class="modalhead"><h2>Add performance metrics</h2><button class="btn sm" onclick="closeMetric()">✕</button></div><form id="metric-form"><div class="formgrid"><div class="fg full"><label>Content</label><select id="m-content"></select></div><div class="fg"><label>Measurement date</label><input id="m-date" type="date" required></div><div class="fg"><label>Views</label><input id="m-views" type="number" min="0" value="0"></div><div class="fg"><label>Likes</label><input id="m-likes" type="number" min="0" value="0"></div><div class="fg"><label>Comments</label><input id="m-comments" type="number" min="0" value="0"></div><div class="fg"><label>Shares</label><input id="m-shares" type="number" min="0" value="0"></div></div><div class="modalfoot"><button type="button" class="btn" onclick="closeMetric()">Cancel</button><button class="btn primary">Save metrics</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DB='personalSMM_v2';
+const defaults=[
+{id:1,title:'Crow character showcase',brand:'sleeper',platform:'Instagram',pillar:'Character Showcase',format:'Carousel',status:'Planned',date:'',objective:'Awareness',audience:'Gamers and artists',brief:'Show the final character design and selected visual details.',caption:'A closer look at the character design process.',hashtags:'#characterdesign #illustration',asset:'',url:''},
+{id:2,title:'Prototype gameplay update',brand:'korah',platform:'TikTok',pillar:'Gameplay Experiment',format:'Short video',status:'In Production',date:'',objective:'Engagement',audience:'Indie game players',brief:'Show a short gameplay loop from the current prototype.',caption:'',hashtags:'#indiegames #gamedev',asset:'',url:''}
+];
+let state=load(),brandFilter='all',editing=null,month=new Date(),folderHandle=null;
+function load(){try{let x=JSON.parse(localStorage.getItem(DB));return x||{content:defaults,metrics:[],settings:{}}}catch{return {content:defaults,metrics:[],settings:{}}}}
+function persist(){localStorage.setItem(DB,JSON.stringify(state));render()}
+function name(b){return b==='sleeper'?'Sleeper Manz':'Korah-Korah'}
+function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function list(){return state.content.filter(x=>brandFilter==='all'||x.brand===brandFilter)}
+function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Dashboard',ideas:'Idea Bank',planner:'Content Planner',board:'Production Board',calendar:'Content Calendar',library:'Media Library',publishing:'Publishing Tracker',analytics:'Analytics',settings:'Brand Settings'})[p];render()}
+document.getElementById('nav').onclick=e=>{let b=e.target.closest('[data-page]');if(b)page(b.dataset.page)};
+document.querySelectorAll('[data-brand]').forEach(b=>b.onclick=()=>{brandFilter=b.dataset.brand;document.querySelectorAll('[data-brand]').forEach(x=>x.classList.toggle('active',x===b));render()});
+function render(){dashboard();renderIdeas();renderPlanner();renderBoard();renderCalendar();renderPublishing();renderMedia();renderAnalytics()}
+function dashboard(){let a=list();document.getElementById('s-total').textContent=a.length;document.getElementById('s-production').textContent=a.filter(x=>['Idea','Planned','In Production','Review'].includes(x.status)).length;document.getElementById('s-scheduled').textContent=a.filter(x=>x.status==='Scheduled').length;document.getElementById('s-published').textContent=a.filter(x=>x.status==='Published').length;let u=a.filter(x=>x.date&&x.status!=='Published').sort((x,y)=>x.date.localeCompare(y.date)).slice(0,5);document.getElementById('upcoming').innerHTML=u.length?u.map(x=>`<div class="item"><div class="mini">${x.brand==='sleeper'?'SM':'KK'}</div><div class="itembody"><b>${esc(x.title)}</b><small>${name(x.brand)} · ${x.platform} · ${x.date}</small></div><span class="pill ${x.status}">${x.status}</span></div>`).join(''):'<div class="empty">Belum ada jadwal konten.</div>';document.getElementById('folder-state').textContent=folderHandle?'Connected: '+folderHandle.name:'Not selected'}
+function renderIdeas(){let q=(document.getElementById('idea-q')?.value||'').toLowerCase(),b=document.getElementById('idea-brand')?.value||'';let a=list().filter(x=>(x.title+' '+x.brief).toLowerCase().includes(q)&&(!b||x.brand===b));document.getElementById('ideas-table').innerHTML=a.length?a.map(x=>`<tr><td><b>${esc(x.title)}</b><br><span class="muted">${esc(x.brief)}</span></td><td>${name(x.brand)}</td><td>${esc(x.pillar)}</td><td>${x.platform}</td><td><span class="pill ${x.status}">${x.status}</span></td><td><div class="row-actions"><button class="btn sm" onclick="editContent(${x.id})">Edit</button><button class="btn icon-delete danger" onclick="deleteContent(${x.id})" title="Delete" aria-label="Delete content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No ideas yet.</td></tr>'}
+function renderPlanner(){let q=(document.getElementById('plan-q')?.value||'').toLowerCase(),s=document.getElementById('plan-status')?.value||'';let a=list().filter(x=>x.title.toLowerCase().includes(q)&&(!s||x.status===s));document.getElementById('planner-table').innerHTML=a.length?a.map(x=>`<tr><td><b>${esc(x.title)}</b><br><span class="muted">${esc(x.brief)}</span></td><td>${name(x.brand)}</td><td>${esc(x.objective)}</td><td>${esc(x.format)}</td><td>${x.platform}</td><td><span class="pill ${x.status}">${x.status}</span></td><td><div class="row-actions"><button class="btn sm" onclick="editContent(${x.id})">Edit</button><button class="btn icon-delete danger" onclick="deleteContent(${x.id})" title="Delete" aria-label="Delete content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No content records.</td></tr>'}
+function renderBoard(){let cols=['Idea','Planned','In Production','Review','Ready'];document.getElementById('board').innerHTML=cols.map(c=>{let a=list().filter(x=>x.status===c);return `<div class="lane"><div class="lanehead">${c}<span>${a.length}</span></div>${a.map(x=>`<div class="task" onclick="editContent(${x.id})"><b>${esc(x.title)}</b><small>${name(x.brand)} · ${x.platform}</small></div>`).join('')||'<div class="empty">Empty</div>'}</div>`}).join('')}
+function renderCalendar(){let y=month.getFullYear(),m=month.getMonth();document.getElementById('month').textContent=new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(month);let start=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),html=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>`<div class="calname">${x}</div>`).join('');for(let i=0;i<start;i++)html+='<div class="day"></div>';for(let d=1;d<=days;d++){let date=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,p=document.getElementById('cal-platform')?.value||'',a=list().filter(x=>x.date===date&&(!p||x.platform===p));html+=`<div class="day">${d}${a.map(x=>`<div class="event ${x.brand==='korah'?'kk':''}" onclick="editContent(${x.id})">${esc(x.title)}</div>`).join('')}</div>`}document.getElementById('calendar').innerHTML=html}
+function moveMonth(n){month.setMonth(month.getMonth()+n);renderCalendar()}
+function renderPublishing(){let a=list().filter(x=>['Ready','Scheduled','Published'].includes(x.status));document.getElementById('pub-table').innerHTML=a.length?a.map(x=>`<tr><td><b>${esc(x.title)}</b><br><span class="muted">${esc(x.url||'No published URL')}</span></td><td>${name(x.brand)}</td><td>${x.platform}</td><td>${x.date||'—'}</td><td><span class="pill ${x.status}">${x.status}</span></td><td>${x.status==='Ready'?`<button class="btn sm" onclick="changeStatus(${x.id},'Scheduled')">Schedule</button>`:x.status==='Scheduled'?`<button class="btn sm" onclick="markPublished(${x.id})">Mark published</button>`:'Published'}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No items ready for publishing.</td></tr>'}
+function renderMedia(){let a=list().filter(x=>x.asset);document.getElementById('media-count').textContent=a.length+' references';document.getElementById('media-list').innerHTML=a.length?a.map(x=>`<div class="fileline"><span><b>${esc(x.asset)}</b><br><span class="muted">${esc(x.title)} · ${name(x.brand)}</span></span><span>${x.platform}</span></div>`).join(''):'<div class="empty">Belum ada file reference.</div>';document.getElementById('folder-detail').textContent=folderHandle?'Selected folder: '+folderHandle.name:'No folder selected'}
+function renderAnalytics(){let a=list(),m=state.metrics.filter(x=>a.some(c=>c.id===x.contentId));for(let k of ['views','likes','comments','shares'])document.getElementById('a-'+k).textContent=m.reduce((s,x)=>s+(+x[k]||0),0).toLocaleString('id-ID');document.getElementById('metrics-table').innerHTML=m.length?m.map(x=>{let c=state.content.find(z=>z.id===x.contentId);return `<tr><td>${esc(c?.title||'Deleted content')}</td><td>${c?.platform||'—'}</td><td>${x.date}</td><td>${x.views}</td><td>${x.likes}</td><td>${x.comments}</td><td>${x.shares}</td></tr>`}).join(''):'<tr><td colspan="7" class="empty">No metrics recorded.</td></tr>'}
+function openContent(){editing=null;document.getElementById('content-form').reset();document.getElementById('modal-title').textContent='New content';document.getElementById('f-brand').value=brandFilter==='korah'?'korah':'sleeper';document.getElementById('content-modal').classList.add('open')}
+function editContent(id){let x=state.content.find(z=>z.id===id);if(!x)return;editing=id;let map={title:'title',brand:'brand',platform:'platform',pillar:'pillar',format:'format',status:'status',date:'date',objective:'objective',audience:'audience',brief:'brief',caption:'caption',hashtags:'hashtags',asset:'asset',url:'url'};for(let [k,v] of Object.entries(map))document.getElementById('f-'+k).value=x[v]||'';document.getElementById('modal-title').textContent='Edit content';document.getElementById('content-modal').classList.add('open')}
+function closeModal(){document.getElementById('content-modal').classList.remove('open')}
+document.getElementById('content-form').onsubmit=e=>{e.preventDefault();let x={id:editing||Date.now()};for(let k of ['title','brand','platform','pillar','format','status','date','objective','audience','brief','caption','hashtags','asset','url'])x[k]=document.getElementById('f-'+k).value.trim();state.content=editing?state.content.map(z=>z.id===editing?x:z):[...state.content,x];persist();closeModal();toast('Content saved')}
+
+function deleteContent(id){let x=state.content.find(z=>z.id===id);if(!x)return; if(!confirm(`Hapus konten "${x.title}"? Data analytics yang terkait juga akan dihapus. File media di folder lokal tidak ikut dihapus.`))return;state.content=state.content.filter(z=>z.id!==id);state.metrics=state.metrics.filter(m=>m.contentId!==id);persist();toast('Content deleted')}
+function changeStatus(id,s){state.content=state.content.map(x=>x.id===id?{...x,status:s}:x);persist();toast('Status updated')}
+function markPublished(id){let x=state.content.find(z=>z.id===id);let url=prompt('Masukkan URL posting yang sudah dipublikasikan:',x.url||'');if(url===null)return;x.url=url;x.status='Published';x.publishedAt=new Date().toISOString();persist();toast('Publication recorded')}
+function openMetric(){let s=document.getElementById('m-content');s.innerHTML=list().map(x=>`<option value="${x.id}">${esc(x.title)} — ${name(x.brand)}</option>`).join('');if(!s.options.length){toast('Buat konten terlebih dahulu');return}document.getElementById('metric-form').reset();document.getElementById('m-date').value=new Date().toISOString().slice(0,10);document.getElementById('metric-modal').classList.add('open')}
+function closeMetric(){document.getElementById('metric-modal').classList.remove('open')}
+document.getElementById('metric-form').onsubmit=e=>{e.preventDefault();state.metrics.push({id:Date.now(),contentId:+val('m-content'),date:val('m-date'),views:+val('m-views'),likes:+val('m-likes'),comments:+val('m-comments'),shares:+val('m-shares')});persist();closeMetric();toast('Metrics saved')}
+function val(id){return document.getElementById(id).value}
+function saveSettings(){let o={};for(let b of ['sm','kk'])for(let k of ['desc','audience','pillars','tone'])o[b+'-'+k]=val(b+'-'+k);localStorage.setItem(DB+'_settings',JSON.stringify(o));toast('Brand settings saved')}
+async function chooseFolder(){if(!window.showDirectoryPicker){toast('Folder access requires a supported Chromium browser.');return}try{folderHandle=await window.showDirectoryPicker({mode:'readwrite'});await folderHandle.requestPermission({mode:'readwrite'});await saveHandle(folderHandle);for(let b of ['sleeper-manz','korah-korah'])await (await folderHandle.getDirectoryHandle(b,{create:true})).getDirectoryHandle('media',{create:true});dashboard();renderMedia();toast('Workspace folder selected')}catch(e){if(e.name!=='AbortError')toast('Folder permission was not granted')}}
+function addMedia(){if(!folderHandle){chooseFolder().then(()=>{if(folderHandle)selectMediaFiles()});return}selectMediaFiles()}
+async function selectMediaFiles(){let input=document.createElement('input');input.type='file';input.multiple=true;input.accept='image/*,video/*';input.onchange=async()=>{let files=[...input.files];if(!files.length)return;let b=brandFilter==='korah'?'korah':'sleeper';try{let dir=await folderHandle.getDirectoryHandle(b==='sleeper'?'sleeper-manz':'korah-korah',{create:true});dir=await dir.getDirectoryHandle('media',{create:true});for(let f of files){let h=await dir.getFileHandle(f.name,{create:true}),w=await h.createWritable();await w.write(f);await w.close();state.content.push({id:Date.now()+Math.random(),title:f.name,brand:b,platform:'Instagram',pillar:'Media asset',format:f.type.startsWith('video')?'Short video':'Image',status:'Idea',date:'',objective:'',audience:'',brief:'Imported local media asset',caption:'',hashtags:'',asset:(b==='sleeper'?'sleeper-manz':'korah-korah')+'/media/'+f.name,url:''})}persist();toast(files.length+' file(s) copied to brand folder')}catch(e){toast('Could not write files. Check folder permission.')}};input.click()}
+function saveHandle(h){return new Promise((resolve,reject)=>{let r=indexedDB.open('smm-handles',1);r.onupgradeneeded=()=>r.result.createObjectStore('handles');r.onsuccess=()=>{let tx=r.result.transaction('handles','readwrite');tx.objectStore('handles').put(h,'workspace');tx.oncomplete=resolve;tx.onerror=reject};r.onerror=reject})}
+async function restoreHandle(){try{let r=indexedDB.open('smm-handles',1);r.onupgradeneeded=()=>r.result.createObjectStore('handles');r.onsuccess=()=>{let q=r.result.transaction('handles').objectStore('handles').get('workspace');q.onsuccess=async()=>{if(q.result){let p=await q.result.queryPermission({mode:'readwrite'});if(p==='granted')folderHandle=q.result;dashboard();renderMedia()}}}}catch{}}
+function exportData(){let blob=new Blob([JSON.stringify({state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-smm-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.state?.content)throw Error();state=x.state;persist();toast('Backup imported')}catch{toast('Invalid backup')}};r.readAsText(f)}
+function resetAll(){if(confirm('Hapus seluruh data konten dan analytics dari browser? File media di folder tidak ikut dihapus.')){state={content:[],metrics:[],settings:{}};persist();toast('Data reset')}}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function loadSettings(){try{let s=JSON.parse(localStorage.getItem(DB+'_settings')||'{}');for(let k in s){let el=document.getElementById(k);if(el)el.value=s[k]}}catch{}}
+render();loadSettings();restoreHandle();
+</script>
+</body></html>
